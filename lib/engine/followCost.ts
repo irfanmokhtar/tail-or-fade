@@ -30,8 +30,10 @@ export interface FollowOutcome {
 
 /**
  * Leader vs a follower who copies `delayMin` minutes later.
- * Buy: return to now. Sell: move avoided (positive if price fell since).
- * Leader is marked to market at `nowPrice`; follower pays `slippagePct` on entry and exit.
+ * Buy: return on $1 bought, marked to `nowPrice`.
+ * Sell: USD kept vs holding, per $1 of stock sold (1 − now/entry; positive if price fell since).
+ * Both are per $1 at entry, so buying and selling the same move sum to zero before costs.
+ * Follower pays `slippagePct` on entry and exit (for a sell: the sale and the buy-back).
  */
 export function followOutcome(
   leader: { side: 'buy' | 'sell'; ts: number; price_usd: number },
@@ -48,8 +50,8 @@ export function followOutcome(
 export function followOutcomeAt(side: 'buy' | 'sell', leaderPrice: number, entry: number | null, nowPrice: number, slippagePct: number): FollowOutcome | null {
   if (entry === null || !(entry > 0) || !(leaderPrice > 0) || !(nowPrice > 0)) return null;
   const s = slippagePct / 100;
-  const leaderReturnPct = side === 'buy' ? (nowPrice / leaderPrice - 1) * 100 : (leaderPrice / nowPrice - 1) * 100;
-  const followerReturnPct = side === 'buy' ? ((nowPrice * (1 - s)) / (entry * (1 + s)) - 1) * 100 : ((entry * (1 - s)) / (nowPrice * (1 + s)) - 1) * 100;
+  const leaderReturnPct = side === 'buy' ? (nowPrice / leaderPrice - 1) * 100 : (1 - nowPrice / leaderPrice) * 100;
+  const followerReturnPct = side === 'buy' ? ((nowPrice * (1 - s)) / (entry * (1 + s)) - 1) * 100 : (1 - s - (nowPrice / entry) * (1 + s)) * 100;
   return { leaderReturnPct, followerReturnPct, costGapPct: leaderReturnPct - followerReturnPct, followerEntry: entry };
 }
 

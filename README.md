@@ -94,7 +94,7 @@ Raydium CLMM holds about 2.6× Meteora's tokenized-stock liquidity, and neither 
 Buys minus sells by proven traders only, last 24h and 7d, wrappers combined. Swaps between wrappers of the same stock are excluded. One routed swap can fill across several pools; fills of the same transaction are merged at the volume-weighted price before follow-cost.
 
 ### 7. Follow-cost
-For each stock trade a proven trader made in the last 30 days, the follower enters 5, 30 or 60 minutes later at the CoinGecko token minute close and pays estimated slippage on entry and exit: `2 × size / liquidity`, where liquidity is `2 × CoinGecko total_reserve_in_usd` across the token's pools (Jupiter routes across them). Both are marked to the current price. It's an estimate from minute candles, not a fill-by-fill backtest, and fees are ignored.
+For each stock trade a proven trader made in the last 30 days, the follower enters 5, 30 or 60 minutes later at the CoinGecko token minute close and pays estimated slippage on entry and exit: `2 × size / liquidity`, where liquidity is `2 × CoinGecko total_reserve_in_usd` across the token's pools (Jupiter routes across them). Both are marked to the current price. A buy scores the return on $1 bought; a sell scores the dollars kept versus holding, per $1 sold (`1 − now / sell price`), so buying and selling the same move cancel out before costs. It's an estimate from minute candles, not a fill-by-fill backtest, and fees are ignored.
 
 ### 7b. Tail, fade, or not enough evidence
 Each proven wallet gets a verdict from its followed trades (last 30 days) at 30 min delay, after slippage (thresholds in `EVIDENCE`, `config/filters.ts`; trades with no liquidity figure to cost them are left out):

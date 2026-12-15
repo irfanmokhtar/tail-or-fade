@@ -111,7 +111,7 @@ export default function MethodPage() {
       <section>
         <h2 className="font-display text-2xl font-bold">5. The cost of following</h2>
         <p className="mt-2">
-          For each stock trade a proven wallet made in the last {FOLLOW.lookbackDays} days, the follower enters {FOLLOW.delaysMin.join(', ')} minutes later at the CoinGecko minute close, paying slippage estimated as 2 × trade size ÷ liquidity (liquidity = 2 × CoinGecko total reserve across the token&rsquo;s pools, since Jupiter routes across them). Both are marked to the current price. This is an estimate, not a backtest of fills.
+          For each stock trade a proven wallet made in the last {FOLLOW.lookbackDays} days, the follower enters {FOLLOW.delaysMin.join(', ')} minutes later at the CoinGecko minute close, paying slippage estimated as 2 × trade size ÷ liquidity (liquidity = 2 × CoinGecko total reserve across the token&rsquo;s pools, since Jupiter routes across them). A buy scores the return on $1 bought; a sell scores the dollars kept versus holding, per $1 sold (1 − now ÷ sell price), so buying and selling the same move cancel out before costs. Both are marked to the current price. This is an estimate, not a backtest of fills.
         </p>
       </section>
 

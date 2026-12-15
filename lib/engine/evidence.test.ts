@@ -41,7 +41,7 @@ describe('evidence', () => {
     expect(r).toHaveLength(1);
     expect(r[0].mint).toBe('A');
     expect(r[0].follow).toBeCloseTo(10);
-    expect(r[0].fade).toBeCloseTo((100 / 110) * 100 - 100);
+    expect(r[0].fade).toBeCloseTo(-10); // selling $1 instead of holding through +10% gives up $0.10
   });
 
   it('followReturns skips trades with no liquidity figure (costs unknown)', () => {

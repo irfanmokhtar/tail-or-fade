@@ -48,11 +48,34 @@ describe('followOutcome', () => {
     expect(o.costGapPct).toBeCloseTo(o.leaderReturnPct - o.followerReturnPct);
   });
 
-  it('scores a followed sell by the move avoided (positive when price fell)', () => {
+  it('scores a followed sell by the USD loss avoided vs holding (positive when price fell)', () => {
     const o = followOutcome({ side: 'sell', ts: 0, price_usd: 100 }, candles, 5, 90, 0)!;
-    expect(o.leaderReturnPct).toBeCloseTo((100 / 90 - 1) * 100);
+    // $1 of stock sold at 100 instead of held to 90 keeps $1 instead of $0.90: +10%.
+    expect(o.leaderReturnPct).toBeCloseTo((1 - 90 / 100) * 100);
     expect(o.followerEntry).toBe(102);
-    expect(o.followerReturnPct).toBeCloseTo((102 / 90 - 1) * 100);
+    expect(o.followerReturnPct).toBeCloseTo((1 - 90 / 102) * 100);
+  });
+
+  it('charges a followed sell slippage on the sale and on the buy-back', () => {
+    const o = followOutcomeAt('sell', 100, 100, 90, 1)!;
+    expect(o.followerReturnPct).toBeCloseTo((0.99 - (90 / 100) * 1.01) * 100);
+  });
+
+  it('makes buying and selling the same move mirror images: they sum to zero without costs', () => {
+    for (const now of [50, 90, 100, 110, 200]) {
+      const buy = followOutcomeAt('buy', 100, 100, now, 0)!;
+      const sell = followOutcomeAt('sell', 100, 100, now, 0)!;
+      expect(buy.followerReturnPct + sell.followerReturnPct).toBeCloseTo(0);
+      expect(buy.leaderReturnPct + sell.leaderReturnPct).toBeCloseTo(0);
+    }
+  });
+
+  it('makes buying and selling the same move sum below zero with costs, whichever way price went', () => {
+    for (const now of [50, 90, 110, 200]) {
+      const buy = followOutcomeAt('buy', 100, 100, now, 0.5)!;
+      const sell = followOutcomeAt('sell', 100, 100, now, 0.5)!;
+      expect(buy.followerReturnPct + sell.followerReturnPct).toBeLessThan(0);
+    }
   });
 
   it('returns null when no price exists at the follower time', () => {
