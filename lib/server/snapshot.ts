@@ -2,6 +2,7 @@ import 'server-only';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Snapshot } from '../snapshot-types';
+import type { HistoryDay } from '../history';
 
 let cached: { snap: Snapshot; loadedAt: number } | null = null;
 
@@ -14,5 +15,14 @@ export function getSnapshot(): Snapshot | null {
     return snap;
   } catch {
     return null;
+  }
+}
+
+/** Daily summaries from data/snapshot/history.json, oldest first. Empty if absent. */
+export function getHistory(): HistoryDay[] {
+  try {
+    return (JSON.parse(readFileSync(join(process.cwd(), 'data/snapshot/history.json'), 'utf8')) as { days: HistoryDay[] }).days;
+  } catch {
+    return [];
   }
 }

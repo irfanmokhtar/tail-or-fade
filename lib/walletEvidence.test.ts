@@ -83,4 +83,14 @@ describe('applyEvidence', () => {
     expect(snap.evidence_summary!.group).toMatchObject({ label: 'tail', n: 12, stocks: 8, wallets: 1 });
     expect(snap.evidence_summary!.group!.source_endpoint).toMatch(/all proven wallets/);
   });
+
+  it('still gives the group verdict for an older snapshot with follow trades but no stored lots', () => {
+    const snap = {
+      generated_at: AT,
+      wallets: { q: wallet({ address: 'q', lots: undefined, follow: { trades: followTrades(5), stats_by_delay: {}, default_size_usd: 1000 } }) },
+    } as unknown as Snapshot;
+    applyEvidence(snap);
+    expect(snap.wallets.q.evidence).toBeNull();
+    expect(snap.evidence_summary!.group).toMatchObject({ label: 'tail', n: 12, wallets: 1 });
+  });
 });

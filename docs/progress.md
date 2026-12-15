@@ -36,6 +36,8 @@ Working deadline: **15 Dec 2026** (listing gives no cut-off). Analyst form close
 
 - 2026-12-15 — Fix: a followed sell was scored `entry/now − 1` (units regained) while a buy was `now/entry − 1`, so follow + fade = `x + 1/x − 2 ≥ 0` and both sides looked better than chance. The 13 Dec refresh showed a false group "Fade" (p 0.019) and one false "Tail". Sells now score the USD kept vs holding, `1 − now/entry`; buy and sell of the same move cancel before costs (tests pin this). `npm run evidence` now also rebuilds per-delay follow stats from stored entries. 14 Dec snapshot: group no edge after costs (fade +1.48%, chance 10%), 0 Tail, 0 Fade, 12 no edge, 26 not enough evidence.
 
+- 2026-12-15 — History page (`/history`): one row per daily snapshot from `data/snapshot/history.json` (~3 KB/day, `lib/history.ts`). Backfilled from every committed `latest.json` in git, re-scored with the current method (`scripts/backfill-history.ts`); the daily refresh appends a row (`npm run history`). The group verdict is now pooled even for snapshots without stored lots, so 11 Dec has one. Result: no edge after costs on all 4 days (11–14 Dec); proven list 45 → 41 → 48 → 43.
+
 ## Next
 - Vercel deploy (ask first): user adds `COINGECKO_PRO_API_KEY` (+ optional `JUPITER_API_KEY`) in Vercel env.
 - Record demo video; add live link + screenshots to README; submit.

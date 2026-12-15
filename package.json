@@ -14,7 +14,8 @@
     "snapshot:lp": "tsx scripts/build-lp-leaderboard.ts",
     "snapshot:clmm": "tsx scripts/build-clmm-lp.ts",
     "validate:lp": "tsx scripts/validate-lp-method.ts",
-    "evidence": "tsx scripts/recompute-evidence.ts"
+    "evidence": "tsx scripts/recompute-evidence.ts",
+    "history": "tsx scripts/append-history.ts"
   },
   "dependencies": {
     "@coingecko/coingecko-typescript": "^9.1.0",

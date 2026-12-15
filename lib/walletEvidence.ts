@@ -50,16 +50,17 @@ export function applyEvidence(snap: Snapshot): void {
   const pooled: FollowReturn[] = [];
   let groupWallets = 0;
   for (const w of Object.values(snap.wallets)) {
-    w.evidence = walletEvidence(w, splitTs, snap.generated_at);
-    const e = w.evidence;
-    if (!e) continue;
-    if (w.status !== 'flagged' && e.oos.first_pnl_usd.value !== null && e.oos.last_pnl_usd.value !== null) rows.push({ first_pnl: e.oos.first_pnl_usd.value, last_pnl: e.oos.last_pnl_usd.value });
-    if (e.verdict) verdicts[e.verdict.label]++;
+    // The group verdict needs only followed trades, so it is pooled even without stored lots (older snapshots).
     if (w.status === 'qualified' && w.follow) {
       const r = followReturns(w.follow.trades, EVIDENCE.verdictDelayMin, w.follow.default_size_usd);
       if (r.length) groupWallets++;
       pooled.push(...r);
     }
+    w.evidence = walletEvidence(w, splitTs, snap.generated_at);
+    const e = w.evidence;
+    if (!e) continue;
+    if (w.status !== 'flagged' && e.oos.first_pnl_usd.value !== null && e.oos.last_pnl_usd.value !== null) rows.push({ first_pnl: e.oos.first_pnl_usd.value, last_pnl: e.oos.last_pnl_usd.value });
+    if (e.verdict) verdicts[e.verdict.label]++;
   }
   snap.evidence_summary = {
     split_ts: splitTs,

@@ -2,6 +2,7 @@ export const NAV: { href: string; label: string; match: string[] }[] = [
   { href: '/', label: 'Flows', match: ['/stock/'] },
   { href: '/wallets', label: 'Traders', match: ['/wallet/'] },
   { href: '/lps', label: 'LPs', match: ['/lp/'] },
+  { href: '/history', label: 'History', match: [] },
   { href: '/method', label: 'Method', match: [] },
 ];
 

@@ -21,6 +21,7 @@ Tokenized stocks (Backpack Securities, xStocks, Ondo) now trade on Solana DEXes,
 | **Traders** (`/wallets`) | Every seed wallet: proven, unproven, unprofitable, or flagged (with the reason in plain words) |
 | **Trader** (`/wallet/{address}`) | Reported vs matched PnL per token, score breakdown, follow-cost at 5/30/60 min, holdings, tokens received by transfer, LP positions, live CoinGecko refresh |
 | **LPs** (`/lps`, `/lp/{address}`) | LPs in the stock pools on Meteora, Raydium CLMM and Orca, scored across venues on their open and closed position history; per-position deposit/withdrawal/fee history with PnL and "vs holding" for Raydium and Orca |
+| **History** (`/history`) | One row per daily snapshot: proven count and who joined or left, what leaders and followers made, the pooled verdict and per-wallet verdicts, biggest net buy and sell. Past days are re-scored with the current method, so the question "does the answer hold day after day?" has an answer |
 | **Method** (`/method`) | Every threshold (read live from `config/filters.ts`), every endpoint, every limit |
 
 Every number in the UI carries its source: hover or keyboard-focus it to see the endpoint and fetch time. Missing data shows "n/a" with the reason.
@@ -173,6 +174,7 @@ npm run snapshot:lp   # Meteora LP leaderboard from Meteora + RPC, no CoinGecko 
 npm run snapshot:clmm # Raydium CLMM + Orca positions and histories (RPC + CoinGecko), then rescoring across venues
 npm run validate:lp   # cross-check of the LP history method against Meteora
 npm run evidence      # verdicts, luck test and out-of-sample check from the stored snapshot, no API calls
+npm run history       # add today's row to data/snapshot/history.json (the daily refresh runs this)
 ```
 
 Keys are read server-side only (route handlers and scripts) and never reach the browser. `JUPITER_API_KEY` is optional; keyless Jupiter works at a low rate. `HELIUS_API_KEY` (or a full `SNAPSHOT_RPC_URL`) is optional and used by the snapshot scripts only: the free Helius plan runs `snapshot:clmm` about 2× faster than the public RPC. RPC errors are redacted before they are logged or stored.

@@ -99,6 +99,9 @@ jobs:
             if (fail.length) { console.error("::error::Snapshot rejected: " + fail.join("; ")); process.exit(1); }
           '
 
+      - name: History row (one summary per day)
+        run: npm run history
+
       - name: Save LP cache
         if: always()
         uses: actions/cache/save@v4
@@ -112,7 +115,7 @@ jobs:
         run: |
           git config user.name "irfanmokhtar"
           git config user.email "95620993+irfanmokhtar@users.noreply.github.com"
-          git add data/snapshot/latest.json data/snapshot/lp-detail.json
+          git add data/snapshot/latest.json data/snapshot/lp-detail.json data/snapshot/history.json
           if git diff --cached --quiet; then
             echo "No data change."
             exit 0
