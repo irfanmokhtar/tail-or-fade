@@ -493,6 +493,87 @@
     "ticker": "SPCX",
     "net7d": -35397.7261755864
    }
+  },
+  {
+   "date": "2026-12-17",
+   "generated_at": "2026-12-17T05:23:37.496Z",
+   "source": "data/snapshot/latest.json (daily refresh)",
+   "wallets": 1366,
+   "proven": [
+    "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
+    "2sVZ36iEusiGkeQxviwZBA7rCPnEdnYg7H3tjb5uAa1J",
+    "34P717FM44Lzr7L3nsDxtAfF4xL5VtSHAhv2Puy13Uiw",
+    "388pjPbFaTFpCgqn6bawe5jQ1s5bQEb7YqtDsmBTFeU9",
+    "3mAtoFMw6TGh7rH7LKnpJd5DfmxLrjU1RHemfdCNLuBi",
+    "4E8LzRuVpJ7B78Gz61rkRYbNHNCCyey8q3f61Pr5hNzY",
+    "4GjtX5WVWj7qYZnbWLxs2KbECc1HkjMuCenoQKhv9cod",
+    "4qtYRoDVnZ6fPzodVB6ZFupLBukuvNNVT2hFVP8ASbyN",
+    "5CY9UQzyntUzVnNaTsJgRJYLwi7aoF8z68PdywhF4ZP3",
+    "5SbA8ZfNAEyDPGcNij3qNbdt1efjQ1gpKLPK7wdA47mz",
+    "6Lp3bb2S2B5wK7ukjidEkzeboFZ2WStaKi5i7Ki2H8qE",
+    "6NFGKbny6fwXX5rQ87h3khdL59YHYGCyH43sHdRPKLtQ",
+    "7bavoVZ4EqEFjvMFssPTKZ99ZfKCpGk8Y1QPo11Vy3ZC",
+    "89kr8297BNNY7Hof8XBt9WVM6HnDHgwEuyYtJ6pRtuiR",
+    "8pzZCfcE6RLE5XtDW7caPgzkSvExEEq4SJsuMRtJdPWc",
+    "8xztgxTanoSukMHaEYWEtN7u8LHZAJAYDoZdrUsox3QW",
+    "9jznbx5kW9WXbcwBDjhheCxyfpekYX1sr3fKzkZs3mpZ",
+    "A6yrLfzKKkafJY9SR6hbvLpb4KMRVCNwiYsVm1tJ5mzW",
+    "AAZkmYBz51iD7mRhqN1B5PHASV6RtNLTAkGn8hpsmGaB",
+    "AURAbF38VPQEJjh5yfDBthvmap16Jq4AhneVertcrirc",
+    "AksCZhKHpHwtnfJKWRi3fKjWv5YyuCDxoK1Ygr3aRz99",
+    "B4P4miyudoJTSpiuchDJs4HvxhSvyStni49LtEVoYVM",
+    "B837g3XfeyFcNWh8oASTXDgVjF355XXBfKHtqEqbpPaA",
+    "BMAfxYVcJcQM2TJfhweJFmMWV7Gr5v6Xj9xq4cHDYtYe",
+    "BZozeSKZPprsaGXUYc7ppWYKxcB3oeXCkFvvX2qeeTnz",
+    "BsDpEqRBeFq1DouFceBDFZiQTr3yKUu75xvF4xxsQ7Z3",
+    "DgMNzF8hn2TpduZDx4cCyNhC9N5HKEquKWoNrVjeKP7c",
+    "DogwQ88g23Qz7S8uzEzjHTVzy96DtK2KhkuP6hPQnsnu",
+    "E2sEAgth9C7fRZniXXxsuGNN6xr6BXC4JjA1AHoAqtJ8",
+    "E3QQcs3Uq2NGcAZsKtrv5jmZiRdQzbjKGvWyDmYaHTuU",
+    "EchiScZ84gZNWhYyFZgs3aSsKEZ1Dyph8SL3du23MaNi",
+    "EpFQq55jFADTbfK4J5gq4RF5yn362PEs63tkdCsuAc8V",
+    "F5YM4b6Qd8Swq86pc7y6UDSJsrMDA1vHjQg3GezCkcqZ",
+    "FZFHEnDgQkbaBs4SMqLLoLAWbeth5iSs7XZXFk9k94SJ",
+    "FepovzjTtkreRLdj1NY6hnfbXRc622wwYmwj5WyZNXyy",
+    "GP4vfmRbyvhG5kxCZwNL7tBmGEFXtYjZgTcUmYS7Zrbd",
+    "GZjkeiL8KjTJauHEP9XrveVhBMCN4tXeCjfooTJHpwPN",
+    "Gotpbt5m5kmHtn1hJsUpLyXrehBF6UFpHqwnqFCndgPR",
+    "MoonyYfFJYtEJF4FRMGHAw5TYdSspjTTgfipabuSxgT",
+    "RTAimkEuGaidoN4y66yq8acb31jpS97EPJXkwEDJoBM",
+    "oeLyQvpUZagUNaeoubdLWHXJeBUkZNxeEtTgwbPXF3R",
+    "ripi21hv9oQ9rtbwUqinuTg72YqTibrjfKzUg183UC7",
+    "wMJApr7Wt8YQ3ody2gMp16kGY4QLyCVXyv2ZLRDvsHy"
+   ],
+   "follow": {
+    "delay_min": 30,
+    "window_days": 30,
+    "trades": 2068,
+    "wallets": 37,
+    "leader_avg_pct": 1.4186975013582572,
+    "follower_avg_pct": -0.027622274602081446
+   },
+   "group": {
+    "label": "no_edge",
+    "n": 2068,
+    "stocks": 31,
+    "follower_mean_pct": -0.027622274602080953,
+    "fade_mean_pct": -2.6267269558338286,
+    "p_value": null
+   },
+   "verdicts": {
+    "tail": 0,
+    "fade": 0,
+    "no_edge": 13,
+    "insufficient": 24
+   },
+   "top_buy": {
+    "ticker": "ANT",
+    "net7d": 31444.175354036113
+   },
+   "top_sell": {
+    "ticker": "SPCX",
+    "net7d": -35638.85783521515
+   }
   }
  ]
 }
