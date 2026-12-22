@@ -1,3 +1,4 @@
+import { FOLLOW } from '../../config/filters';
 import type { Candle } from '../types';
 
 /**
@@ -19,6 +20,33 @@ export function priceAt(candles: Candle[], ts: number, maxGapSec = 6 * 3600): { 
 export function estimateSlippagePct(sizeUsd: number, reserveUsd: number | null): number | null {
   if (!reserveUsd || reserveUsd <= 0) return null;
   return ((2 * sizeUsd) / reserveUsd) * 100;
+}
+
+/** Why a followed trade was left out of follow-cost: no liquidity figure, or a pool below FOLLOW.minReserveUsd. */
+export type FollowSkip = 'no_liquidity' | 'thin_pool';
+
+export const FOLLOW_SKIP_REASON: Record<FollowSkip, string> = {
+  no_liquidity: 'no CoinGecko liquidity figure, so its cost is unknown',
+  thin_pool: 'pool liquidity under $' + FOLLOW.minReserveUsd.toLocaleString('en-US') + ', where estimated slippage would swamp the result',
+};
+
+/** "N trades left out (n/a): reason" for the UI, or null when none were (or the snapshot predates the counts). */
+export function followSkipNote(skipped: Record<FollowSkip, number> | undefined): string | null {
+  if (!skipped) return null;
+  const parts = (['thin_pool', 'no_liquidity'] as const).filter((k) => skipped[k] > 0);
+  const total = parts.reduce((a, k) => a + skipped[k], 0);
+  if (!total) return null;
+  const head = `${total} trade${total === 1 ? '' : 's'} left out (n/a): `;
+  if (parts.length === 1) return `${head}${FOLLOW_SKIP_REASON[parts[0]]}.`;
+  return `${head}${parts.map((k) => `${skipped[k]} with ${FOLLOW_SKIP_REASON[k]}`).join('; ')}.`;
+}
+
+/** Estimated slippage for a follow of `sizeUsd`, or why the trade is left out (no liquidity figure / pool below the floor). */
+export function followSlippage(sizeUsd: number, reserveUsd: number | null, minReserveUsd: number = FOLLOW.minReserveUsd): { pct: number } | { skip: FollowSkip } {
+  const pct = estimateSlippagePct(sizeUsd, reserveUsd);
+  if (pct === null) return { skip: 'no_liquidity' };
+  if ((reserveUsd as number) < minReserveUsd) return { skip: 'thin_pool' };
+  return { pct };
 }
 
 export interface FollowOutcome {
@@ -61,6 +89,8 @@ export interface FollowStats {
   avgCostGapPct: number | null;
   avgLeaderReturnPct: number | null;
   avgFollowerReturnPct: number | null;
+  /** Trades left out for liquidity (followSlippage). Absent in snapshots built before 2026-12-22. */
+  skipped?: Record<FollowSkip, number>;
 }
 
 export function walletFollowStats(outs: FollowOutcome[]): FollowStats {
@@ -83,10 +113,18 @@ export function followStatsFromEntries(
 ): Record<string, FollowStats> {
   const out: Record<string, FollowStats> = {};
   for (const d of delays) {
-    const outs = trades
-      .map((t) => followOutcomeAt(t.side, t.leader_price, t.entries[String(d)] ?? null, t.now_price, estimateSlippagePct(sizeUsd, t.reserve_usd) ?? 0))
-      .filter((o): o is FollowOutcome => o !== null);
-    out[String(d)] = walletFollowStats(outs);
+    const skipped: Record<FollowSkip, number> = { thin_pool: 0, no_liquidity: 0 };
+    const outs: FollowOutcome[] = [];
+    for (const t of trades) {
+      const slip = followSlippage(sizeUsd, t.reserve_usd);
+      if ('skip' in slip) {
+        skipped[slip.skip]++;
+        continue;
+      }
+      const o = followOutcomeAt(t.side, t.leader_price, t.entries[String(d)] ?? null, t.now_price, slip.pct);
+      if (o) outs.push(o);
+    }
+    out[String(d)] = { ...walletFollowStats(outs), skipped };
   }
   return out;
 }

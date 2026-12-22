@@ -51,6 +51,13 @@ export const FOLLOW = {
   recentDays: 7,
   /** Default follower sizes, USD. */
   sizesUsd: [100, 1_000, 10_000] as const,
+  /**
+   * Trades in pools with less liquidity (CoinGecko total reserve, USD) are left out of follow-cost
+   * and verdicts: at $10k, a $1,000 follow already costs ~20% in estimated slippage, and a
+   * near-empty pool ($0.12 for TTWOx on 2026-12-21) gives millions of percent, swamping every mean.
+   * Same floor as the LP pool filter.
+   */
+  minReserveUsd: 10_000,
 } as const;
 
 export const EVIDENCE = {

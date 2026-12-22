@@ -38,6 +38,8 @@ Working deadline: **15 Dec 2026** (listing gives no cut-off). Analyst form close
 
 - 2026-12-15 — History page (`/history`): one row per daily snapshot from `data/snapshot/history.json` (~3 KB/day, `lib/history.ts`). Backfilled from every committed `latest.json` in git, re-scored with the current method (`scripts/backfill-history.ts`); the daily refresh appends a row (`npm run history`). The group verdict is now pooled even for snapshots without stored lots, so 11 Dec has one. Result: no edge after costs on all 4 days (11–14 Dec); proven list 45 → 41 → 48 → 43.
 
+- 2026-12-22 — Fix: follow-cost outlier. The 21 Dec snapshot had a followed TTWOx sell in a pool with $0.12 of liquidity; estimated slippage ≈ 1.7M%, so the 30-min follower mean showed −1841.25%. Trades in pools under `FOLLOW.minReserveUsd` ($10,000) or with no liquidity figure are now left out of follow-cost (`followSlippage`, `followStatsFromEntries`) and verdicts (`followReturns`), counted in `stats_by_delay[].skipped` and shown as n/a with the reason (home, wallet page, method). Before, the stats path also costed unknown-liquidity trades at 0% slippage. Re-scored all History rows from git: no edge after costs on all 11 days; 21 Dec followers +4.38% over 1,792 trades (4 left out), chance 17%.
+
 ## Next
 - Vercel deploy (ask first): user adds `COINGECKO_PRO_API_KEY` (+ optional `JUPITER_API_KEY`) in Vercel env.
 - Record demo video; add live link + screenshots to README; submit.

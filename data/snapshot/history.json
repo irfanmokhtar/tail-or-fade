@@ -78,7 +78,7 @@
     "ticker": "AMC",
     "net7d": -3921.352685059279
    },
-   "recomputed_at": "2026-12-15T05:44:37.415Z"
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-12",
@@ -131,17 +131,17 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 2077,
+    "trades": 2075,
     "wallets": 36,
-    "leader_avg_pct": -0.8692386289442898,
-    "follower_avg_pct": -1.779402739558935
+    "leader_avg_pct": -0.8520144093037421,
+    "follower_avg_pct": -1.6801005622299416
    },
    "group": {
     "label": "no_edge",
-    "n": 2077,
-    "stocks": 28,
-    "follower_mean_pct": -1.7794027395589367,
-    "fade_mean_pct": -0.16561302228483335,
+    "n": 2075,
+    "stocks": 27,
+    "follower_mean_pct": -1.6801005622299436,
+    "fade_mean_pct": -0.11310484158559742,
     "p_value": null
    },
    "verdicts": {
@@ -158,7 +158,7 @@
     "ticker": "TSLA",
     "net7d": -35094.28006649686
    },
-   "recomputed_at": "2026-12-15T05:44:37.415Z"
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-13",
@@ -218,18 +218,18 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 1957,
+    "trades": 1956,
     "wallets": 41,
-    "leader_avg_pct": -1.3872977397977273,
-    "follower_avg_pct": -1.6303520627855952
+    "leader_avg_pct": -1.3868258692342126,
+    "follower_avg_pct": -1.5871460717839974
    },
    "group": {
     "label": "no_edge",
-    "n": 1957,
-    "stocks": 30,
-    "follower_mean_pct": -1.6303520627855956,
-    "fade_mean_pct": 1.0426400615345086,
-    "p_value": 0.1603
+    "n": 1956,
+    "stocks": 29,
+    "follower_mean_pct": -1.5871460717839978,
+    "fade_mean_pct": 1.0735691417794262,
+    "p_value": 0.1536
    },
    "verdicts": {
     "tail": 0,
@@ -245,7 +245,7 @@
     "ticker": "TSLA",
     "net7d": -34992.10873087258
    },
-   "recomputed_at": "2026-12-15T05:44:37.415Z"
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-14",
@@ -300,18 +300,18 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 1578,
+    "trades": 1568,
     "wallets": 38,
-    "leader_avg_pct": -2.052354901475593,
-    "follower_avg_pct": -2.756609268325599
+    "leader_avg_pct": -1.9970199503064026,
+    "follower_avg_pct": -2.255551894210579
    },
    "group": {
     "label": "no_edge",
-    "n": 1578,
-    "stocks": 30,
-    "follower_mean_pct": -2.7566092683255947,
-    "fade_mean_pct": 1.4843880465312056,
-    "p_value": 0.1031
+    "n": 1568,
+    "stocks": 28,
+    "follower_mean_pct": -2.2555518942105763,
+    "fade_mean_pct": 1.7778023351593448,
+    "p_value": 0.0504
    },
    "verdicts": {
     "tail": 0,
@@ -327,12 +327,12 @@
     "ticker": "TSLA",
     "net7d": -35128.83274026995
    },
-   "recomputed_at": "2026-12-15T05:44:37.415Z"
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-15",
    "generated_at": "2026-12-15T19:10:15.725Z",
-   "source": "data/snapshot/latest.json (daily refresh)",
+   "source": "data/snapshot/latest.json @ 7f1b7d6",
    "wallets": 1395,
    "proven": [
     "2DxoMGxskZtQwtuJB4RnbSMm4V8WmKzGP8HmK2uCRM64",
@@ -382,17 +382,17 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 2018,
+    "trades": 2016,
     "wallets": 35,
-    "leader_avg_pct": 0.6242544092157989,
-    "follower_avg_pct": -0.6451598582666369
+    "leader_avg_pct": 0.6356672314916256,
+    "follower_avg_pct": -0.5549533702711685
    },
    "group": {
     "label": "no_edge",
-    "n": 2018,
-    "stocks": 30,
-    "follower_mean_pct": -0.6451598582666364,
-    "fade_mean_pct": -1.9075174595669075,
+    "n": 2016,
+    "stocks": 29,
+    "follower_mean_pct": -0.5549533702711676,
+    "fade_mean_pct": -1.8539168348410084,
     "p_value": null
    },
    "verdicts": {
@@ -408,12 +408,13 @@
    "top_sell": {
     "ticker": "SPCX",
     "net7d": -39923.460178157606
-   }
+   },
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-16",
    "generated_at": "2026-12-16T11:40:35.056Z",
-   "source": "data/snapshot/latest.json (daily refresh)",
+   "source": "data/snapshot/latest.json @ 01f9025",
    "wallets": 1388,
    "proven": [
     "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
@@ -466,18 +467,18 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 2304,
+    "trades": 2301,
     "wallets": 39,
-    "leader_avg_pct": 1.5988116107450714,
-    "follower_avg_pct": 0.3412211839343305
+    "leader_avg_pct": 1.6260934443277273,
+    "follower_avg_pct": 0.4632618245140907
    },
    "group": {
     "label": "no_edge",
-    "n": 2304,
-    "stocks": 31,
-    "follower_mean_pct": 0.34122118393433243,
-    "fade_mean_pct": -2.752161561993974,
-    "p_value": 0.39365
+    "n": 2301,
+    "stocks": 29,
+    "follower_mean_pct": 0.46326182451409315,
+    "fade_mean_pct": -2.6956069462538204,
+    "p_value": 0.3693
    },
    "verdicts": {
     "tail": 0,
@@ -492,12 +493,13 @@
    "top_sell": {
     "ticker": "SPCX",
     "net7d": -35397.7261755864
-   }
+   },
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-17",
    "generated_at": "2026-12-17T05:23:37.496Z",
-   "source": "data/snapshot/latest.json (daily refresh)",
+   "source": "data/snapshot/latest.json @ a2c4833",
    "wallets": 1366,
    "proven": [
     "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
@@ -547,18 +549,18 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 2068,
+    "trades": 2059,
     "wallets": 37,
-    "leader_avg_pct": 1.4186975013582572,
-    "follower_avg_pct": -0.027622274602081446
+    "leader_avg_pct": 1.5323746948408674,
+    "follower_avg_pct": 0.33217957446200375
    },
    "group": {
     "label": "no_edge",
-    "n": 2068,
-    "stocks": 31,
-    "follower_mean_pct": -0.027622274602080953,
-    "fade_mean_pct": -2.6267269558338286,
-    "p_value": null
+    "n": 2059,
+    "stocks": 29,
+    "follower_mean_pct": 0.33217957446200524,
+    "fade_mean_pct": -2.511540458262673,
+    "p_value": 0.45355
    },
    "verdicts": {
     "tail": 0,
@@ -573,12 +575,13 @@
    "top_sell": {
     "ticker": "SPCX",
     "net7d": -35638.85783521515
-   }
+   },
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-18",
    "generated_at": "2026-12-18T04:46:26.639Z",
-   "source": "data/snapshot/latest.json (daily refresh)",
+   "source": "data/snapshot/latest.json @ af04912",
    "wallets": 1383,
    "proven": [
     "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
@@ -633,18 +636,18 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 1446,
+    "trades": 1442,
     "wallets": 40,
-    "leader_avg_pct": 7.84575269085782,
-    "follower_avg_pct": 5.98803495115044
+    "leader_avg_pct": 7.805191625724448,
+    "follower_avg_pct": 6.312150636264371
    },
    "group": {
     "label": "no_edge",
-    "n": 1446,
-    "stocks": 30,
-    "follower_mean_pct": 5.988034951150419,
-    "fade_mean_pct": -48.75238054795434,
-    "p_value": 0.4603
+    "n": 1442,
+    "stocks": 28,
+    "follower_mean_pct": 6.31215063626435,
+    "fade_mean_pct": -7.342637487915513,
+    "p_value": 0.4165
    },
    "verdicts": {
     "tail": 0,
@@ -659,12 +662,13 @@
    "top_sell": {
     "ticker": "SPCX",
     "net7d": -45224.70206401957
-   }
+   },
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-19",
    "generated_at": "2026-12-19T04:51:49.171Z",
-   "source": "data/snapshot/latest.json (daily refresh)",
+   "source": "data/snapshot/latest.json @ 09071ef",
    "wallets": 1376,
    "proven": [
     "2DxoMGxskZtQwtuJB4RnbSMm4V8WmKzGP8HmK2uCRM64",
@@ -714,18 +718,18 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 2024,
+    "trades": 2021,
     "wallets": 36,
-    "leader_avg_pct": 10.954376668368822,
-    "follower_avg_pct": 8.50579662818779
+    "leader_avg_pct": 10.994278276624073,
+    "follower_avg_pct": 8.648948972699783
    },
    "group": {
     "label": "no_edge",
-    "n": 2024,
-    "stocks": 31,
-    "follower_mean_pct": 8.505796628187793,
-    "fade_mean_pct": -11.898233077270842,
-    "p_value": 0.20265
+    "n": 2021,
+    "stocks": 30,
+    "follower_mean_pct": 8.648948972699785,
+    "fade_mean_pct": -11.851325328550534,
+    "p_value": 0.1823
    },
    "verdicts": {
     "tail": 0,
@@ -740,12 +744,13 @@
    "top_sell": {
     "ticker": "SPCX",
     "net7d": -29218.43875894559
-   }
+   },
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-20",
    "generated_at": "2026-12-20T04:51:23.521Z",
-   "source": "data/snapshot/latest.json (daily refresh)",
+   "source": "data/snapshot/latest.json @ b072fa3",
    "wallets": 1366,
    "proven": [
     "23iHEAkAj3FHf132R6T94K8hPm8sH8QThaA9aHg8R8Gh",
@@ -805,24 +810,24 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 1495,
+    "trades": 1493,
     "wallets": 37,
-    "leader_avg_pct": 7.277593096358424,
-    "follower_avg_pct": 5.39514040205314
+    "leader_avg_pct": 7.314772509714526,
+    "follower_avg_pct": 5.527447865207632
    },
    "group": {
     "label": "no_edge",
-    "n": 1495,
-    "stocks": 28,
-    "follower_mean_pct": 5.395140402053152,
-    "fade_mean_pct": -9.122557507344393,
-    "p_value": 0.19675
+    "n": 1493,
+    "stocks": 27,
+    "follower_mean_pct": 5.527447865207643,
+    "fade_mean_pct": -9.073307945081531,
+    "p_value": 0.14745
    },
    "verdicts": {
     "tail": 1,
     "fade": 0,
-    "no_edge": 9,
-    "insufficient": 37
+    "no_edge": 8,
+    "insufficient": 38
    },
    "top_buy": {
     "ticker": "MSTR",
@@ -831,12 +836,13 @@
    "top_sell": {
     "ticker": "SPCX",
     "net7d": -28776.610072555977
-   }
+   },
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   },
   {
    "date": "2026-12-21",
    "generated_at": "2026-12-21T05:18:03.003Z",
-   "source": "data/snapshot/latest.json (daily refresh)",
+   "source": "data/snapshot/latest.json @ a4f4dca",
    "wallets": 1331,
    "proven": [
     "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
@@ -889,18 +895,18 @@
    "follow": {
     "delay_min": 30,
     "window_days": 30,
-    "trades": 1796,
+    "trades": 1792,
     "wallets": 37,
-    "leader_avg_pct": 5.578109255278507,
-    "follower_avg_pct": -1841.251556885694
+    "leader_avg_pct": 5.587501183455416,
+    "follower_avg_pct": 4.379158700540445
    },
    "group": {
     "label": "no_edge",
-    "n": 1795,
-    "stocks": 29,
-    "follower_mean_pct": -1842.2773237697563,
-    "fade_mean_pct": -7.105248337746528,
-    "p_value": null
+    "n": 1792,
+    "stocks": 27,
+    "follower_mean_pct": 4.379158700540459,
+    "fade_mean_pct": -6.942706191746796,
+    "p_value": 0.1658
    },
    "verdicts": {
     "tail": 0,
@@ -915,7 +921,8 @@
    "top_sell": {
     "ticker": "TSLA",
     "net7d": -20561.27514814037
-   }
+   },
+   "recomputed_at": "2026-12-22T01:50:56.108Z"
   }
  ]
 }

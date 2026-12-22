@@ -44,6 +44,11 @@ describe('evidence', () => {
     expect(r[0].fade).toBeCloseTo(-10); // selling $1 instead of holding through +10% gives up $0.10
   });
 
+  it('followReturns leaves out a near-empty pool (would swamp every mean)', () => {
+    const t = { mint: 'A', side: 'sell' as const, leader_price: 100, now_price: 110, entries: { '30': 100 } };
+    expect(followReturns([{ ...t, reserve_usd: 0.117 }, { ...t, reserve_usd: 1e6 }], 30, 1000)).toHaveLength(1);
+  });
+
   it('followReturns skips trades with no liquidity figure (costs unknown)', () => {
     const t = { mint: 'A', side: 'buy' as const, leader_price: 100, now_price: 110, entries: { '30': 100 } };
     expect(followReturns([{ ...t, reserve_usd: null }], 30, 1000)).toHaveLength(0);

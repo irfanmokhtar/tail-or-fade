@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getSnapshot } from '@/lib/server/snapshot';
 import { followSummary } from '@/lib/engine/summary';
+import { followSkipNote } from '@/lib/engine/followCost';
 import { fmtNum, fmtPct, fmtTime, fmtUsd, shortAddr } from '@/lib/format';
 import { Calc, Src } from '@/components/Src';
 import { NetBar, Sources, Sparkline, StatusBadge, VerdictBadge } from '@/components/bits';
@@ -24,8 +25,9 @@ export default function FlowsPage() {
   const delay = String(FOLLOW.delaysMin[1]);
   const fs = followSummary(proven.flatMap((w) => (w.follow?.stats_by_delay[delay] ? [w.follow.stats_by_delay[delay]] : [])));
 
+  const skipNote = fs ? followSkipNote(fs.skipped) : null;
   const followHow = fs
-    ? `${fs.trades} trades by ${fs.wallets} proven wallets, last ${FOLLOW.lookbackDays} days, marked to current price\nSource: /onchain/networks/solana/wallets/{address}/trades + /onchain/networks/solana/tokens/{mint}/ohlcv/minute`
+    ? `${fs.trades} trades by ${fs.wallets} proven wallets, last ${FOLLOW.lookbackDays} days, marked to current price${skipNote ? `\n${skipNote}` : ''}\nSource: /onchain/networks/solana/wallets/{address}/trades + /onchain/networks/solana/tokens/{mint}/ohlcv/minute + /onchain/networks/solana/tokens/{mint} (total_reserve_in_usd)`
     : '';
   const stocks = [...snap.stocks].sort((a, b) => Math.abs(b.flows?.net7d ?? 0) - Math.abs(a.flows?.net7d ?? 0));
   const maxNet = Math.max(...stocks.map((s) => Math.abs(s.flows?.net7d ?? 0)));
@@ -78,6 +80,7 @@ export default function FlowsPage() {
             <div className="panel p-4 lg:col-span-3"><dt className="text-xs text-mute">Following them</dt><dd className="na mt-1">n/a: no followed trades in the window.</dd></div>
           )}
         </dl>
+        {skipNote && <p className="mt-2 text-xs text-mute">{skipNote}</p>}
         {snap.evidence_summary && (() => {
           const ev = snap.evidence_summary;
           const c = ev.config;

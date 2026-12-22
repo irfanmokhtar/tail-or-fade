@@ -111,14 +111,14 @@ export default function MethodPage() {
       <section>
         <h2 className="font-display text-2xl font-bold">5. The cost of following</h2>
         <p className="mt-2">
-          For each stock trade a proven wallet made in the last {FOLLOW.lookbackDays} days, the follower enters {FOLLOW.delaysMin.join(', ')} minutes later at the CoinGecko minute close, paying slippage estimated as 2 × trade size ÷ liquidity (liquidity = 2 × CoinGecko total reserve across the token&rsquo;s pools, since Jupiter routes across them). A buy scores the return on $1 bought; a sell scores the dollars kept versus holding, per $1 sold (1 − now ÷ sell price), so buying and selling the same move cancel out before costs. Both are marked to the current price. This is an estimate, not a backtest of fills.
+          For each stock trade a proven wallet made in the last {FOLLOW.lookbackDays} days, the follower enters {FOLLOW.delaysMin.join(', ')} minutes later at the CoinGecko minute close, paying slippage estimated as 2 × trade size ÷ liquidity (liquidity = 2 × CoinGecko total reserve across the token&rsquo;s pools, since Jupiter routes across them). A buy scores the return on $1 bought; a sell scores the dollars kept versus holding, per $1 sold (1 − now ÷ sell price), so buying and selling the same move cancel out before costs. Both are marked to the current price. Trades in pools with under ${fmtNum(FOLLOW.minReserveUsd)} of liquidity, or with no liquidity figure, are left out and shown as n/a: below that, a $1,000 follow costs over 20% in estimated slippage, and a near-empty pool would swamp every average. This is an estimate, not a backtest of fills.
         </p>
       </section>
 
       <section id="evidence">
         <h2 className="font-display text-2xl font-bold">5b. Tail, fade, or not enough evidence</h2>
         <p className="mt-2">
-          Each proven wallet gets a verdict from its followed trades at {ev.verdictDelayMin} minutes delay, after slippage (trades with no liquidity figure to cost them are left out):
+          Each proven wallet gets a verdict from its followed trades at {ev.verdictDelayMin} minutes delay, after slippage (trades with no liquidity figure or in pools under ${fmtNum(FOLLOW.minReserveUsd)} are left out, as in section 5):
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li><strong>Tail</strong>: at least {ev.minFollowTrades} followed trades, followers gained on average, and a result that good would come up by chance at most {ev.maxPValue * 100}% of the time.</li>

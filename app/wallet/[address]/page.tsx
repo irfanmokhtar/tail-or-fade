@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getSnapshot } from '@/lib/server/snapshot';
 import { fmtDuration, fmtNum, fmtPct, fmtTime, fmtUsd, shortAddr, tokenSymbol } from '@/lib/format';
+import { FOLLOW_SKIP_REASON, followSkipNote, followSlippage } from '@/lib/engine/followCost';
 import { Calc, Src } from '@/components/Src';
 import { Sources, StatusBadge, VerdictBadge } from '@/components/bits';
 import { LiveWallet } from '@/components/LiveWallet';
@@ -194,6 +195,10 @@ export default async function WalletPage({ params }: { params: Promise<{ address
               </tbody>
             </table>
           </div>
+          {(() => {
+            const note = followSkipNote(w.follow.stats_by_delay[String(FOLLOW.delaysMin[1])]?.skipped);
+            return note ? <p className="mt-2 text-xs text-mute">{note}</p> : null;
+          })()}
           {w.follow.trades.length > 0 && (
             <details className="mt-4">
               <summary className="cursor-pointer text-sm text-engrave">Show {w.follow.trades.length > 40 ? `40 of the ${w.follow.trades.length}` : `the ${w.follow.trades.length}`} trades</summary>
@@ -205,7 +210,17 @@ export default async function WalletPage({ params }: { params: Promise<{ address
                       <tr key={t.tx + t.mint + t.side}>
                         <td className="num text-xs">{fmtTime(t.ts).slice(5)}</td>
                         <td className={`num text-xs font-semibold capitalize ${t.side === 'buy' ? 'text-buy' : 'text-sell'}`}>{t.side}</td>
-                        <td className="text-xs">{sym(t.mint)}</td>
+                        <td className="text-xs">
+                          {sym(t.mint)}
+                          {(() => {
+                            const s = followSlippage(w.follow!.default_size_usd, t.reserve_usd);
+                            return 'skip' in s ? (
+                              <div className="na whitespace-nowrap" title={`Left out of follow-cost and verdicts: ${FOLLOW_SKIP_REASON[s.skip]} (liquidity ${t.reserve_usd === null ? 'n/a' : fmtUsd(t.reserve_usd, { price: t.reserve_usd < 100 })})`}>
+                                n/a: {s.skip === 'thin_pool' ? `pool ${fmtUsd(t.reserve_usd, { price: (t.reserve_usd ?? 0) < 100 })}` : 'no liquidity figure'}
+                              </div>
+                            ) : null;
+                          })()}
+                        </td>
                         <td className="r num">{fmtUsd(t.leader_price, { price: true })}</td>
                         {FOLLOW.delaysMin.map((d) => <td key={d} className="r num">{t.entries[String(d)] == null ? <span className="na">n/a</span> : fmtUsd(t.entries[String(d)], { price: true })}</td>)}
                         <td className="r num">{fmtUsd(t.now_price, { price: true })}</td>

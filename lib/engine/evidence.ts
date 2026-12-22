@@ -1,5 +1,5 @@
 import { EVIDENCE } from '../../config/filters';
-import { estimateSlippagePct, followOutcomeAt } from './followCost';
+import { followOutcomeAt, followSlippage } from './followCost';
 
 /** One FIFO-closed lot, stored compactly in the snapshot. */
 export type LotTuple = [qty: number, buy_ts: number, sell_ts: number, buy_price: number, sell_price: number];
@@ -83,8 +83,9 @@ export function followReturns(trades: FollowTradeLike[], delayMin: number, sizeU
   const out: FollowReturn[] = [];
   for (const t of trades) {
     const entry = t.entries[String(delayMin)] ?? null;
-    const slip = estimateSlippagePct(sizeUsd, t.reserve_usd);
-    if (slip === null) continue;
+    const s = followSlippage(sizeUsd, t.reserve_usd);
+    if ('skip' in s) continue;
+    const slip = s.pct;
     const f = followOutcomeAt(t.side, t.leader_price, entry, t.now_price, slip);
     const x = followOutcomeAt(t.side === 'buy' ? 'sell' : 'buy', t.leader_price, entry, t.now_price, slip);
     if (!f || !x) continue;

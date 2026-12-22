@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { estimateSlippagePct, followOutcome, followOutcomeAt, followStatsFromEntries, priceAt, walletFollowStats } from './followCost';
+import { estimateSlippagePct, FOLLOW_SKIP_REASON, followOutcome, followOutcomeAt, followSkipNote, followSlippage, followStatsFromEntries, priceAt, walletFollowStats } from './followCost';
+import { FOLLOW } from '../../config/filters';
 import type { Candle } from '../types';
 
 // Minute candles [ts, o, h, l, c, v]; CoinGecko returns newest first.
@@ -117,7 +118,44 @@ describe('followStatsFromEntries', () => {
     ];
     const st = followStatsFromEntries(trades, [5, 30], 1000);
     const slip = estimateSlippagePct(1000, 200_000)!;
-    expect(st['5']).toEqual(walletFollowStats([followOutcomeAt('buy', 10, 10.1, 11, slip)!, followOutcomeAt('sell', 20, 19.9, 19, slip)!]));
+    expect(st['5']).toEqual({ ...walletFollowStats([followOutcomeAt('buy', 10, 10.1, 11, slip)!, followOutcomeAt('sell', 20, 19.9, 19, slip)!]), skipped: { thin_pool: 0, no_liquidity: 0 } });
     expect(st['30'].n).toBe(1);
+  });
+});
+
+describe('followSlippage', () => {
+  it('costs a trade in a pool at or above the liquidity floor', () => {
+    expect(followSlippage(1000, 200_000)).toEqual({ pct: estimateSlippagePct(1000, 200_000) });
+    expect(followSlippage(1000, FOLLOW.minReserveUsd)).toEqual({ pct: 20 });
+  });
+  it('leaves out a near-empty pool instead of costing it at absurd slippage', () => {
+    // TTWOx on 2026-12-21: $0.12 of liquidity → 1.7M% estimated slippage, −3.3M% follower return.
+    expect(followSlippage(1000, 0.117)).toEqual({ skip: 'thin_pool' });
+    expect(followSlippage(1000, FOLLOW.minReserveUsd - 1)).toEqual({ skip: 'thin_pool' });
+  });
+  it('leaves out a trade with no liquidity figure (cost unknown, not zero)', () => {
+    expect(followSlippage(1000, null)).toEqual({ skip: 'no_liquidity' });
+    expect(followSlippage(1000, 0)).toEqual({ skip: 'no_liquidity' });
+  });
+});
+
+describe('followStatsFromEntries liquidity floor', () => {
+  const t = (reserve_usd: number | null, now_price = 11) => ({ side: 'buy' as const, leader_price: 10, entries: { '30': 10 }, now_price, reserve_usd });
+  it('keeps a near-empty pool out of the averages and counts why', () => {
+    const st = followStatsFromEntries([t(1e6), t(0.117, 1), t(null)], [30], 1000)['30'];
+    expect(st.n).toBe(1);
+    expect(st.avgFollowerReturnPct).toBeCloseTo(((11 * 0.998) / (10 * 1.002) - 1) * 100);
+    expect(st.skipped).toEqual({ thin_pool: 1, no_liquidity: 1 });
+  });
+});
+
+describe('followSkipNote', () => {
+  it('says how many trades were left out and why, in plain words', () => {
+    expect(followSkipNote({ thin_pool: 1, no_liquidity: 0 })).toBe(`1 trade left out (n/a): ${FOLLOW_SKIP_REASON.thin_pool}.`);
+    expect(followSkipNote({ thin_pool: 2, no_liquidity: 1 })).toBe(`3 trades left out (n/a): 2 with ${FOLLOW_SKIP_REASON.thin_pool}; 1 with ${FOLLOW_SKIP_REASON.no_liquidity}.`);
+  });
+  it('is null when nothing was left out or counts are missing (older snapshots)', () => {
+    expect(followSkipNote({ thin_pool: 0, no_liquidity: 0 })).toBeNull();
+    expect(followSkipNote(undefined)).toBeNull();
   });
 });

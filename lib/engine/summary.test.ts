@@ -15,6 +15,15 @@ describe('followSummary', () => {
     expect(s.hitRate).toBeCloseTo((19 * 0.42 + 1) / 20, 9);
   });
 
+  it('adds up trades left out for liquidity across wallets (older stats without counts add nothing)', () => {
+    const s = followSummary([
+      { n: 2, hitRate: 0.5, avgCostGapPct: 1, avgLeaderReturnPct: 1, avgFollowerReturnPct: 0, skipped: { thin_pool: 1, no_liquidity: 0 } },
+      { n: 3, hitRate: 0.5, avgCostGapPct: 1, avgLeaderReturnPct: 1, avgFollowerReturnPct: 0, skipped: { thin_pool: 2, no_liquidity: 1 } },
+      { n: 1, hitRate: 1, avgCostGapPct: 1, avgLeaderReturnPct: 1, avgFollowerReturnPct: 0 },
+    ])!;
+    expect(s.skipped).toEqual({ thin_pool: 3, no_liquidity: 1 });
+  });
+
   it('skips wallets with no followed trades and is null when none remain', () => {
     expect(followSummary([{ n: 0, hitRate: 0, avgCostGapPct: 0, avgLeaderReturnPct: 0, avgFollowerReturnPct: 0 }])).toBeNull();
   });
