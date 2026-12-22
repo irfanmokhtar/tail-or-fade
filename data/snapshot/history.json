@@ -923,6 +923,88 @@
     "net7d": -20561.27514814037
    },
    "recomputed_at": "2026-12-22T01:50:56.108Z"
+  },
+  {
+   "date": "2026-12-22",
+   "generated_at": "2026-12-22T06:27:21.295Z",
+   "source": "data/snapshot/latest.json (daily refresh)",
+   "wallets": 1360,
+   "proven": [
+    "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
+    "2sVZ36iEusiGkeQxviwZBA7rCPnEdnYg7H3tjb5uAa1J",
+    "36aL1GZ6tw6bnSocR9S45x26BqZEtJ3ZaggBLXf1F7VY",
+    "4E8LzRuVpJ7B78Gz61rkRYbNHNCCyey8q3f61Pr5hNzY",
+    "4qtYRoDVnZ6fPzodVB6ZFupLBukuvNNVT2hFVP8ASbyN",
+    "5CY9UQzyntUzVnNaTsJgRJYLwi7aoF8z68PdywhF4ZP3",
+    "5CuCj9htGAKPrhTF2QcybRzxPmZpRNz39XAVpJar1wde",
+    "5SbA8ZfNAEyDPGcNij3qNbdt1efjQ1gpKLPK7wdA47mz",
+    "6Lp3bb2S2B5wK7ukjidEkzeboFZ2WStaKi5i7Ki2H8qE",
+    "6kVGxrQukLFos4SZr4u8VQhSeBonQdRtQw8ha4yc7BTh",
+    "7LhZAHnF5mmnJgfL8C9xMtmPsaj4G7Y7ew6v2pxWhbfL",
+    "7XQ9rUM4c5Sj5yoxzJo3kpRiuj68aXNxEkxGxNm3L4T7",
+    "7bavoVZ4EqEFjvMFssPTKZ99ZfKCpGk8Y1QPo11Vy3ZC",
+    "89kr8297BNNY7Hof8XBt9WVM6HnDHgwEuyYtJ6pRtuiR",
+    "8deJ9xeUvXSJwicYptA9mHsU2rN2pDx37KWzkDkEXhU6",
+    "8pzZCfcE6RLE5XtDW7caPgzkSvExEEq4SJsuMRtJdPWc",
+    "8xztgxTanoSukMHaEYWEtN7u8LHZAJAYDoZdrUsox3QW",
+    "9jznbx5kW9WXbcwBDjhheCxyfpekYX1sr3fKzkZs3mpZ",
+    "A6yrLfzKKkafJY9SR6hbvLpb4KMRVCNwiYsVm1tJ5mzW",
+    "AAZkmYBz51iD7mRhqN1B5PHASV6RtNLTAkGn8hpsmGaB",
+    "AURAbF38VPQEJjh5yfDBthvmap16Jq4AhneVertcrirc",
+    "AksCZhKHpHwtnfJKWRi3fKjWv5YyuCDxoK1Ygr3aRz99",
+    "B4P4miyudoJTSpiuchDJs4HvxhSvyStni49LtEVoYVM",
+    "B837g3XfeyFcNWh8oASTXDgVjF355XXBfKHtqEqbpPaA",
+    "BMAfxYVcJcQM2TJfhweJFmMWV7Gr5v6Xj9xq4cHDYtYe",
+    "BZozeSKZPprsaGXUYc7ppWYKxcB3oeXCkFvvX2qeeTnz",
+    "BsDpEqRBeFq1DouFceBDFZiQTr3yKUu75xvF4xxsQ7Z3",
+    "DgMNzF8hn2TpduZDx4cCyNhC9N5HKEquKWoNrVjeKP7c",
+    "DogwQ88g23Qz7S8uzEzjHTVzy96DtK2KhkuP6hPQnsnu",
+    "E2sEAgth9C7fRZniXXxsuGNN6xr6BXC4JjA1AHoAqtJ8",
+    "E3QQcs3Uq2NGcAZsKtrv5jmZiRdQzbjKGvWyDmYaHTuU",
+    "E6nB9Njz41K5UQDSn1X3Vq3qCa9hUYKmbptvqWSCTEqb",
+    "EchiScZ84gZNWhYyFZgs3aSsKEZ1Dyph8SL3du23MaNi",
+    "EpFQq55jFADTbfK4J5gq4RF5yn362PEs63tkdCsuAc8V",
+    "F5YM4b6Qd8Swq86pc7y6UDSJsrMDA1vHjQg3GezCkcqZ",
+    "FZFHEnDgQkbaBs4SMqLLoLAWbeth5iSs7XZXFk9k94SJ",
+    "FepovzjTtkreRLdj1NY6hnfbXRc622wwYmwj5WyZNXyy",
+    "GP4vfmRbyvhG5kxCZwNL7tBmGEFXtYjZgTcUmYS7Zrbd",
+    "GZjkeiL8KjTJauHEP9XrveVhBMCN4tXeCjfooTJHpwPN",
+    "HeQ5bEyLhPLXgcE3dJweHZk1DDHVzTRc4b4Erv8xsnHe",
+    "RTAimkEuGaidoN4y66yq8acb31jpS97EPJXkwEDJoBM",
+    "oeLyQvpUZagUNaeoubdLWHXJeBUkZNxeEtTgwbPXF3R",
+    "ripi21hv9oQ9rtbwUqinuTg72YqTibrjfKzUg183UC7",
+    "wMJApr7Wt8YQ3ody2gMp16kGY4QLyCVXyv2ZLRDvsHy"
+   ],
+   "follow": {
+    "delay_min": 30,
+    "window_days": 30,
+    "trades": 1891,
+    "wallets": 37,
+    "leader_avg_pct": 10.572188045248732,
+    "follower_avg_pct": 8.582688275672332
+   },
+   "group": {
+    "label": "no_edge",
+    "n": 1891,
+    "stocks": 29,
+    "follower_mean_pct": 8.582688275672352,
+    "fade_mean_pct": -11.1456802384644,
+    "p_value": 0.16385
+   },
+   "verdicts": {
+    "tail": 0,
+    "fade": 0,
+    "no_edge": 18,
+    "insufficient": 19
+   },
+   "top_buy": {
+    "ticker": "SKHY",
+    "net7d": 18663.96190234968
+   },
+   "top_sell": {
+    "ticker": "TSLA",
+    "net7d": -2253.3684872635495
+   }
   }
  ]
 }
