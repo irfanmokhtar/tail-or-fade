@@ -1005,6 +1005,88 @@
     "ticker": "TSLA",
     "net7d": -2253.3684872635495
    }
+  },
+  {
+   "date": "2026-12-23",
+   "generated_at": "2026-12-23T05:31:32.188Z",
+   "source": "data/snapshot/latest.json (daily refresh)",
+   "wallets": 1341,
+   "proven": [
+    "23iHEAkAj3FHf132R6T94K8hPm8sH8QThaA9aHg8R8Gh",
+    "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
+    "36aL1GZ6tw6bnSocR9S45x26BqZEtJ3ZaggBLXf1F7VY",
+    "3KfjoYZ6SZBe8sJS9zLB9QyJoPMQUsZZNpWnPCWcZtAq",
+    "4eBeTsvbz1BCo2dncgqoSEW8vmrxzxbyrZnWPYAfj6p9",
+    "5CY9UQzyntUzVnNaTsJgRJYLwi7aoF8z68PdywhF4ZP3",
+    "5SbA8ZfNAEyDPGcNij3qNbdt1efjQ1gpKLPK7wdA47mz",
+    "5qeLHGMaEBkvpebcUsExD7Zu8kK7fTCntNwPS91hmGGY",
+    "6Lp3bb2S2B5wK7ukjidEkzeboFZ2WStaKi5i7Ki2H8qE",
+    "7XQ9rUM4c5Sj5yoxzJo3kpRiuj68aXNxEkxGxNm3L4T7",
+    "7bavoVZ4EqEFjvMFssPTKZ99ZfKCpGk8Y1QPo11Vy3ZC",
+    "89kr8297BNNY7Hof8XBt9WVM6HnDHgwEuyYtJ6pRtuiR",
+    "8deJ9xeUvXSJwicYptA9mHsU2rN2pDx37KWzkDkEXhU6",
+    "8pzZCfcE6RLE5XtDW7caPgzkSvExEEq4SJsuMRtJdPWc",
+    "8xztgxTanoSukMHaEYWEtN7u8LHZAJAYDoZdrUsox3QW",
+    "92HuzkMn2hPksNMXigNopPG8yd1HZGyMVomKHKQ1pTGA",
+    "9qUEV2cWkvnK4v4n7eMbFustMBa1TXsNj2UMcm3xZPZA",
+    "9zQhFsZP7utPPLLRTeppGj6YjXdPUZ7nrDNVQMUNVjaD",
+    "A6yrLfzKKkafJY9SR6hbvLpb4KMRVCNwiYsVm1tJ5mzW",
+    "AAZkmYBz51iD7mRhqN1B5PHASV6RtNLTAkGn8hpsmGaB",
+    "AURAbF38VPQEJjh5yfDBthvmap16Jq4AhneVertcrirc",
+    "AksCZhKHpHwtnfJKWRi3fKjWv5YyuCDxoK1Ygr3aRz99",
+    "B837g3XfeyFcNWh8oASTXDgVjF355XXBfKHtqEqbpPaA",
+    "BMAfxYVcJcQM2TJfhweJFmMWV7Gr5v6Xj9xq4cHDYtYe",
+    "BZnG9YG8KpoWrHPHNEFah3JWFKdvZYFD8x79CusLLsE9",
+    "BZozeSKZPprsaGXUYc7ppWYKxcB3oeXCkFvvX2qeeTnz",
+    "BsDpEqRBeFq1DouFceBDFZiQTr3yKUu75xvF4xxsQ7Z3",
+    "D2CzvEnGtafGQ4pueahtyj4AP6P3Kjx9YBGZJfeAc5WG",
+    "D9LupCSy5pwRzWLvxFzj7rbdtjtURMobRLnsDhAofsys",
+    "DgMNzF8hn2TpduZDx4cCyNhC9N5HKEquKWoNrVjeKP7c",
+    "E2sEAgth9C7fRZniXXxsuGNN6xr6BXC4JjA1AHoAqtJ8",
+    "E3QQcs3Uq2NGcAZsKtrv5jmZiRdQzbjKGvWyDmYaHTuU",
+    "EchiScZ84gZNWhYyFZgs3aSsKEZ1Dyph8SL3du23MaNi",
+    "F5YM4b6Qd8Swq86pc7y6UDSJsrMDA1vHjQg3GezCkcqZ",
+    "FZFHEnDgQkbaBs4SMqLLoLAWbeth5iSs7XZXFk9k94SJ",
+    "FepovzjTtkreRLdj1NY6hnfbXRc622wwYmwj5WyZNXyy",
+    "GZjkeiL8KjTJauHEP9XrveVhBMCN4tXeCjfooTJHpwPN",
+    "HB7eERcauBWu1yVAY5dM66vRAGdpCrw1Ko24h97Uix6u",
+    "HJdacFz5ZMxp2oEyuwhWoM4SYLCxvM8FpYG1kERVh8pe",
+    "RTAimkEuGaidoN4y66yq8acb31jpS97EPJXkwEDJoBM",
+    "oeLyQvpUZagUNaeoubdLWHXJeBUkZNxeEtTgwbPXF3R",
+    "qVZSNxiyNj7yDP3MKMZK6Y24CqoEhTynNdfN1ugq5TV",
+    "ripi21hv9oQ9rtbwUqinuTg72YqTibrjfKzUg183UC7",
+    "wMJApr7Wt8YQ3ody2gMp16kGY4QLyCVXyv2ZLRDvsHy"
+   ],
+   "follow": {
+    "delay_min": 30,
+    "window_days": 30,
+    "trades": 1537,
+    "wallets": 38,
+    "leader_avg_pct": 8.403783820520752,
+    "follower_avg_pct": 7.672700831458344
+   },
+   "group": {
+    "label": "no_edge",
+    "n": 1537,
+    "stocks": 28,
+    "follower_mean_pct": 7.672700831458366,
+    "fade_mean_pct": -8.673750462467064,
+    "p_value": 0.0938
+   },
+   "verdicts": {
+    "tail": 0,
+    "fade": 0,
+    "no_edge": 13,
+    "insufficient": 25
+   },
+   "top_buy": {
+    "ticker": "MSTR",
+    "net7d": 128035.20126913814
+   },
+   "top_sell": {
+    "ticker": "STRC",
+    "net7d": -4463.468104008456
+   }
   }
  ]
 }
