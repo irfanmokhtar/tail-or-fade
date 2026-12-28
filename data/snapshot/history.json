@@ -1382,6 +1382,78 @@
     "ticker": "MSTR",
     "net7d": -24384.949982736176
    }
+  },
+  {
+   "date": "2026-12-28",
+   "generated_at": "2026-12-28T05:36:21.299Z",
+   "source": "data/snapshot/latest.json (daily refresh)",
+   "wallets": 1370,
+   "proven": [
+    "23iHEAkAj3FHf132R6T94K8hPm8sH8QThaA9aHg8R8Gh",
+    "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
+    "4yMQPYwEVcJKScnqjvmdXJ5JXLxCQcxoMGLk4zPnQjEX",
+    "5qeLHGMaEBkvpebcUsExD7Zu8kK7fTCntNwPS91hmGGY",
+    "6iMhjt4k1qPfCPKD997T5dvasgvdPfAKQ9jrNja39kZn",
+    "6qocsCCqAFphfcjUPtbziPpGJTgNjsq8TTMDNpEyJnFQ",
+    "7XQ9rUM4c5Sj5yoxzJo3kpRiuj68aXNxEkxGxNm3L4T7",
+    "7bavoVZ4EqEFjvMFssPTKZ99ZfKCpGk8Y1QPo11Vy3ZC",
+    "89kr8297BNNY7Hof8XBt9WVM6HnDHgwEuyYtJ6pRtuiR",
+    "8deJ9xeUvXSJwicYptA9mHsU2rN2pDx37KWzkDkEXhU6",
+    "8xztgxTanoSukMHaEYWEtN7u8LHZAJAYDoZdrUsox3QW",
+    "9jznbx5kW9WXbcwBDjhheCxyfpekYX1sr3fKzkZs3mpZ",
+    "9qUEV2cWkvnK4v4n7eMbFustMBa1TXsNj2UMcm3xZPZA",
+    "9zQhFsZP7utPPLLRTeppGj6YjXdPUZ7nrDNVQMUNVjaD",
+    "A6yrLfzKKkafJY9SR6hbvLpb4KMRVCNwiYsVm1tJ5mzW",
+    "AAZkmYBz51iD7mRhqN1B5PHASV6RtNLTAkGn8hpsmGaB",
+    "AksCZhKHpHwtnfJKWRi3fKjWv5YyuCDxoK1Ygr3aRz99",
+    "B837g3XfeyFcNWh8oASTXDgVjF355XXBfKHtqEqbpPaA",
+    "BMAfxYVcJcQM2TJfhweJFmMWV7Gr5v6Xj9xq4cHDYtYe",
+    "BZnG9YG8KpoWrHPHNEFah3JWFKdvZYFD8x79CusLLsE9",
+    "BZozeSKZPprsaGXUYc7ppWYKxcB3oeXCkFvvX2qeeTnz",
+    "BsDpEqRBeFq1DouFceBDFZiQTr3yKUu75xvF4xxsQ7Z3",
+    "D2CzvEnGtafGQ4pueahtyj4AP6P3Kjx9YBGZJfeAc5WG",
+    "D9LupCSy5pwRzWLvxFzj7rbdtjtURMobRLnsDhAofsys",
+    "E2sEAgth9C7fRZniXXxsuGNN6xr6BXC4JjA1AHoAqtJ8",
+    "E3QQcs3Uq2NGcAZsKtrv5jmZiRdQzbjKGvWyDmYaHTuU",
+    "E8nFdGKsRFzqkKPYkBToJpS7LMxDeEhA6mLYoNRGbSFu",
+    "EchiScZ84gZNWhYyFZgs3aSsKEZ1Dyph8SL3du23MaNi",
+    "FepovzjTtkreRLdj1NY6hnfbXRc622wwYmwj5WyZNXyy",
+    "GP4vfmRbyvhG5kxCZwNL7tBmGEFXtYjZgTcUmYS7Zrbd",
+    "HB7eERcauBWu1yVAY5dM66vRAGdpCrw1Ko24h97Uix6u",
+    "HJdacFz5ZMxp2oEyuwhWoM4SYLCxvM8FpYG1kERVh8pe",
+    "oeLyQvpUZagUNaeoubdLWHXJeBUkZNxeEtTgwbPXF3R",
+    "ripi21hv9oQ9rtbwUqinuTg72YqTibrjfKzUg183UC7"
+   ],
+   "follow": {
+    "delay_min": 30,
+    "window_days": 30,
+    "trades": 1329,
+    "wallets": 27,
+    "leader_avg_pct": 1.9881439180646014,
+    "follower_avg_pct": 1.626701350931626
+   },
+   "group": {
+    "label": "tail",
+    "n": 1329,
+    "stocks": 27,
+    "follower_mean_pct": 1.626701350931629,
+    "fade_mean_pct": -2.518232630640467,
+    "p_value": 0.0033
+   },
+   "verdicts": {
+    "tail": 0,
+    "fade": 0,
+    "no_edge": 10,
+    "insufficient": 17
+   },
+   "top_buy": {
+    "ticker": "GPRO",
+    "net7d": 16806.514056727287
+   },
+   "top_sell": {
+    "ticker": "MSTR",
+    "net7d": -15844.813713548685
+   }
   }
  ]
 }
