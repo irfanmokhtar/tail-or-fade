@@ -1701,6 +1701,86 @@
     "ticker": "GPRO",
     "net7d": -67434.76460868653
    }
+  },
+  {
+   "date": "2027-01-01",
+   "generated_at": "2027-01-01T06:18:07.214Z",
+   "source": "data/snapshot/latest.json (daily refresh)",
+   "wallets": 1367,
+   "proven": [
+    "23iHEAkAj3FHf132R6T94K8hPm8sH8QThaA9aHg8R8Gh",
+    "2WiPHcpdPYuWXeMCdmVqHtkX26b63o3s4DSkU3nQeWnN",
+    "5CuCj9htGAKPrhTF2QcybRzxPmZpRNz39XAVpJar1wde",
+    "5qeLHGMaEBkvpebcUsExD7Zu8kK7fTCntNwPS91hmGGY",
+    "6kVGxrQukLFos4SZr4u8VQhSeBonQdRtQw8ha4yc7BTh",
+    "7XQ9rUM4c5Sj5yoxzJo3kpRiuj68aXNxEkxGxNm3L4T7",
+    "7bavoVZ4EqEFjvMFssPTKZ99ZfKCpGk8Y1QPo11Vy3ZC",
+    "89moUGVa1p3Z5UnpvmHdspag8e3MFqytXDUDLmrBVkS7",
+    "8deJ9xeUvXSJwicYptA9mHsU2rN2pDx37KWzkDkEXhU6",
+    "8xztgxTanoSukMHaEYWEtN7u8LHZAJAYDoZdrUsox3QW",
+    "9qUEV2cWkvnK4v4n7eMbFustMBa1TXsNj2UMcm3xZPZA",
+    "9zQhFsZP7utPPLLRTeppGj6YjXdPUZ7nrDNVQMUNVjaD",
+    "A6yrLfzKKkafJY9SR6hbvLpb4KMRVCNwiYsVm1tJ5mzW",
+    "AAZkmYBz51iD7mRhqN1B5PHASV6RtNLTAkGn8hpsmGaB",
+    "AURAbF38VPQEJjh5yfDBthvmap16Jq4AhneVertcrirc",
+    "AksCZhKHpHwtnfJKWRi3fKjWv5YyuCDxoK1Ygr3aRz99",
+    "BMAfxYVcJcQM2TJfhweJFmMWV7Gr5v6Xj9xq4cHDYtYe",
+    "BZnG9YG8KpoWrHPHNEFah3JWFKdvZYFD8x79CusLLsE9",
+    "BZozeSKZPprsaGXUYc7ppWYKxcB3oeXCkFvvX2qeeTnz",
+    "BsDpEqRBeFq1DouFceBDFZiQTr3yKUu75xvF4xxsQ7Z3",
+    "CS3EREmMkPMsCswoxjt2oYE41SYhg4t1L6A1TahRRBTy",
+    "CSiZG5sBsNDgLmbEH54hfLNAn3f3JXVsTqU1LzZTD3KX",
+    "D2CzvEnGtafGQ4pueahtyj4AP6P3Kjx9YBGZJfeAc5WG",
+    "D9LupCSy5pwRzWLvxFzj7rbdtjtURMobRLnsDhAofsys",
+    "E2sEAgth9C7fRZniXXxsuGNN6xr6BXC4JjA1AHoAqtJ8",
+    "E3QQcs3Uq2NGcAZsKtrv5jmZiRdQzbjKGvWyDmYaHTuU",
+    "E8nFdGKsRFzqkKPYkBToJpS7LMxDeEhA6mLYoNRGbSFu",
+    "EchiScZ84gZNWhYyFZgs3aSsKEZ1Dyph8SL3du23MaNi",
+    "FZFHEnDgQkbaBs4SMqLLoLAWbeth5iSs7XZXFk9k94SJ",
+    "FepovzjTtkreRLdj1NY6hnfbXRc622wwYmwj5WyZNXyy",
+    "FvHqdX97tKNQP4Fk4UQnhDJutRjaL8R6h1SctJbq9Ti9",
+    "GP4vfmRbyvhG5kxCZwNL7tBmGEFXtYjZgTcUmYS7Zrbd",
+    "GZjkeiL8KjTJauHEP9XrveVhBMCN4tXeCjfooTJHpwPN",
+    "HB7eERcauBWu1yVAY5dM66vRAGdpCrw1Ko24h97Uix6u",
+    "HJdacFz5ZMxp2oEyuwhWoM4SYLCxvM8FpYG1kERVh8pe",
+    "HWgtvYA8SabLpffa8jHuLuDmK2xte1E81ULaWjd9k55Y",
+    "MoonyYfFJYtEJF4FRMGHAw5TYdSspjTTgfipabuSxgT",
+    "RTAimkEuGaidoN4y66yq8acb31jpS97EPJXkwEDJoBM",
+    "YVdWKMCnG6J8ziQJyH68xytWtwb1YBxPu3iiN51CxZw",
+    "oeLyQvpUZagUNaeoubdLWHXJeBUkZNxeEtTgwbPXF3R",
+    "qVZSNxiyNj7yDP3MKMZK6Y24CqoEhTynNdfN1ugq5TV",
+    "ripi21hv9oQ9rtbwUqinuTg72YqTibrjfKzUg183UC7"
+   ],
+   "follow": {
+    "delay_min": 30,
+    "window_days": 30,
+    "trades": 1535,
+    "wallets": 36,
+    "leader_avg_pct": 1.0910691356313749,
+    "follower_avg_pct": 0.8862080552973951
+   },
+   "group": {
+    "label": "no_edge",
+    "n": 1535,
+    "stocks": 30,
+    "follower_mean_pct": 0.8862080552973951,
+    "fade_mean_pct": -1.5281253465951483,
+    "p_value": 0.04065
+   },
+   "verdicts": {
+    "tail": 0,
+    "fade": 0,
+    "no_edge": 14,
+    "insufficient": 22
+   },
+   "top_buy": {
+    "ticker": "QQQ",
+    "net7d": 20530.87607155705
+   },
+   "top_sell": {
+    "ticker": "GOOGL",
+    "net7d": -56583.99162977961
+   }
   }
  ]
 }
